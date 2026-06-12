@@ -1,0 +1,112 @@
+# Free Google Ads Keyword Extractor (Python API Boilerplate)
+
+A simple, lightweight Python boilerplate script to fetch exact monthly search volumes and competition metrics directly from the **Google Ads API**. 
+
+Stop paying $99/month for SEO keyword planners. You can access the official search volume database directly from Google for free, even using a test developer account with zero budget.
+
+---
+
+## Why Use This?
+- **Data-Driven Content Strategy:** Get exact historical search volumes to structure your headers (H1 to H6) for blogs, websites, and landing pages.
+- **AI/SEO Compatibility:** Structured content targeting highly searched keywords helps traditional Google ranking and AI search engines (ChatGPT, Perplexity) crawl and cite your pages accurately.
+- **Zero Cost:** You don’t need active ad campaigns. You can use a free Test Account and a test developer token to retrieve valid data.
+
+---
+
+## Quick Setup Guide
+
+### 1. Prerequisites & Installation
+Ensure you have Python 3.8+ installed. Clone this repository and install dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+### 2. Get Your Google Ads Credentials (5-Step Walkthrough)
+
+To fetch data, you need to authenticate with Google's API. Here is how to configure it:
+
+#### Step A: Create a Google Ads Manager Account
+1. Go to [Google Ads Manager Accounts](https://ads.google.com/home/tools/manager-accounts/) and create a manager account (choose **Manage other people's accounts**). 
+2. Record your 10-digit **Customer ID** (e.g. `123-456-7890`) from the top-right corner.
+
+#### Step B: Request a Developer Token
+1. In your Ads Manager account, go to **Tools** > **Settings** > **API Center**.
+2. Fill out the form to request a developer token. By default, you will be issued a **Test Access** token immediately. This is all you need! You do not need to apply for basic/standard approval.
+3. Copy the token.
+
+#### Step C: Configure Google Cloud OAuth 2.0 Credentials
+1. Go to the [Google Cloud Console](https://console.cloud.google.com/).
+2. Create a new project.
+3. Go to **APIs & Services** > **Library** and search for **Google Ads API**. Enable it.
+4. Go to **APIs & Services** > **OAuth consent screen**. Set the user type to **External**, enter your email, and add your test email as a "Test user".
+5. Go to **APIs & Services** > **Credentials**. Click **+ Create Credentials** > **OAuth client ID**. Select application type **Web application** (or **Desktop App**) and click Create.
+6. Copy your **Client ID** and **Client Secret**.
+
+#### Step D: Generate Your Refresh Token
+To allow your script to access the API on your behalf, you need a refresh token:
+1. Google provides a standard authentication script. You can run Google's helper script from their repository to complete the OAuth consent screen approval and obtain the refresh token:
+   ```bash
+   # Download the authentication utility
+   curl -O https://raw.githubusercontent.com/googleads/google-ads-python/main/examples/authentication/authenticate_in_web_application.py
+   python authenticate_in_web_application.py --client_id YOUR_CLIENT_ID --client_secret YOUR_CLIENT_SECRET
+   ```
+2. Follow the terminal prompt, click the link, log in with your Google Account, and authorize access.
+3. The script will output your `refresh_token` in the console.
+
+---
+
+## 3. Configuration
+
+Copy the `.env.example` file to `.env`:
+```bash
+cp .env.example .env
+```
+
+Open `.env` and fill in the values you collected:
+```ini
+GOOGLE_ADS_DEVELOPER_TOKEN=your_developer_token
+GOOGLE_ADS_CLIENT_ID=your_client_id.apps.googleusercontent.com
+GOOGLE_ADS_CLIENT_SECRET=your_client_secret
+GOOGLE_ADS_REFRESH_TOKEN=your_oauth_refresh_token
+GOOGLE_ADS_LOGIN_CUSTOMER_ID=your_ads_manager_customer_id_without_dashes
+```
+
+---
+
+## 4. Run the Script
+
+Open `google_ads_keywords.py` and modify the `seeds` list inside the `main()` function to include your search terms. Then run:
+
+```bash
+python google_ads_keywords.py
+```
+
+### Example Output:
+```text
+================================================================================
+Keyword                                  | Avg. Monthly Searches | Competition    
+================================================================================
+kundenakquise                            | 4400                 | LOW            
+leadgenerierung                          | 1900                 | MEDIUM         
+ki automatisierung                       | 1900                 | HIGH           
+================================================================================
+```
+
+---
+
+## Need to Audit Your Site's AI and Search Visibility?
+
+Targeting keywords is only half the battle. If your website's technical structure prevents AI bots (GPTBot, ClaudeBot, PerplexityBot) from crawling your pages, your business remains invisible in conversational search results.
+
+I built a free **AI Readiness Checker** that scans your website in 10 seconds for:
+- Server-Side Rendering (SSR) issues (crucial for AI crawlers that skip JavaScript)
+- `robots.txt` access rules
+- `llms.txt` presence and optimization
+
+👉 **Run a free 10-second audit on your website:** [azhyshchev.de/ai-checker](https://azhyshchev.de/ai-checker/)
+
+### Work with Me
+I build custom, code-first AI automations (RAG agents, backend workflows, and technical SEO/GEO setups).
+- **Portfolio:** [azhyshchev.de](https://azhyshchev.de)
+- **LinkedIn:** [Mikhail Azhyshchev](https://www.linkedin.com/in/azhyshchev/)
