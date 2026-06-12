@@ -106,6 +106,41 @@ I built a free **AI Readiness Checker** that scans your website in 10 seconds fo
 
 👉 **Run a free 10-second audit on your website:** [azhyshchev.de/ai-checker](https://azhyshchev.de/ai-checker/?utm_source=github&utm_medium=referral&utm_campaign=keyword_extractor_repo&utm_content=readme_audit_link)
 
+---
+
+## ⚠️ Crucial Test Account Gotchas & Troubleshooting
+
+Setting up a Google Ads API test account can be tricky. Keep these essential rules in mind to avoid errors:
+
+### 1. Identify Your Test Account
+- When logged into your Google Ads Test Manager Account, you will see a prominent **red notification bar/label** at the top of the page indicating: *"This is a test account. It cannot run ads."*
+- If you do not see this red bar, you are in a production account.
+
+### 2. The `DEVELOPER_TOKEN_NOT_APPROVED` Error
+- By default, your new developer token is in **Test Access** level (unapproved). 
+- **Rule:** A test developer token can **only** make requests against test accounts.
+- If you configure `GOOGLE_ADS_LOGIN_CUSTOMER_ID` to use a production Google Ads account ID while using a test developer token, the API will fail with `DEVELOPER_TOKEN_NOT_APPROVED`. 
+- Ensure that the client ID, developer token, and login customer ID all originate from and target your **Test Manager Account** or test sub-accounts.
+
+### 3. Creating Test Client Accounts
+- Inside your Test Manager Account dashboard, click the **+ (Plus)** button and select **Create new account** to create a test client account. 
+- You can use either the Test Manager ID or the Test Client ID as your target customer ID, as long as it exists within the test account hierarchy.
+
+---
+
+## 💡 Pro-Tip: Integrating Keyword Extraction Into AI Agent Workflows
+
+If you are building custom AI agents (e.g., Cursor, Claude Code, or custom LangChain/n8n bots) to write content for you, you can define this script as an **Agent Skill**.
+
+Before drafting an article:
+1. Have the agent run the keyword script with seed topics.
+2. The agent reads the output table to select high-volume, low-competition keywords.
+3. The agent structures the article's H1-H6 headers and writes the content based on this real-time data.
+
+This completely automates the pipeline from keyword research to SEO-optimized layout generation.
+
+---
+
 ### Work with Me
 I build custom, code-first AI automations (RAG agents, backend workflows, and technical SEO/GEO setups).
 - **Portfolio:** [azhyshchev.de](https://azhyshchev.de/?utm_source=github&utm_medium=referral&utm_campaign=keyword_extractor_repo&utm_content=readme_portfolio_link)
