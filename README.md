@@ -126,6 +126,15 @@ Setting up a Google Ads API test account can be tricky. Keep these essential rul
 - Inside your Test Manager Account dashboard, click the **+ (Plus)** button and select **Create new account** to create a test client account. 
 - You can use either the Test Manager ID or the Test Client ID as your target customer ID, as long as it exists within the test account hierarchy.
 
+### 4. Search Volume Ranges vs. Exact Numbers
+- Google restricts exact search volume numbers to accounts with active ad campaigns.
+- If your target account is a brand new test account with zero historical spend, the API will return broad ranges (e.g. `1K-10K` or `100-1K`) instead of exact integers (e.g. `4400`). This is normal Google Ads behavior.
+- However, these ranges are still highly effective for comparative analysis and grouping keyword priorities. If you use a customer ID with active/historical spend, you will get exact numbers.
+
+### 5. Refresh Token Expiration (7-Day Limit)
+- If your generated `refresh_token` expires every 7 days, it is because your Google Cloud Console project is in **Testing** status.
+- To prevent this, go to your **Google Cloud Console** > **APIs & Services** > **OAuth consent screen** and click **Publish App**. This moves the app to "In Production" status, preventing the 7-day token expiration for personal use.
+
 ---
 
 ## 💡 Pro-Tip: Integrating Keyword Extraction Into AI Agent Workflows
