@@ -104,9 +104,9 @@ I built a free **AI Readiness Checker** that scans your website in 10 seconds fo
 - `robots.txt` access rules
 - `llms.txt` presence and optimization
 
-👉 **Run a free 10-second audit on your website:** [azhyshchev.de/ai-checker](https://azhyshchev.de/ai-checker/)
+👉 **Run a free 10-second audit on your website:** [azhyshchev.de/ai-checker](https://azhyshchev.de/ai-checker/?utm_source=github&utm_medium=referral&utm_campaign=keyword_extractor_repo&utm_content=readme_audit_link)
 
 ### Work with Me
 I build custom, code-first AI automations (RAG agents, backend workflows, and technical SEO/GEO setups).
-- **Portfolio:** [azhyshchev.de](https://azhyshchev.de)
+- **Portfolio:** [azhyshchev.de](https://azhyshchev.de/?utm_source=github&utm_medium=referral&utm_campaign=keyword_extractor_repo&utm_content=readme_portfolio_link)
 - **LinkedIn:** [Mikhail Azhyshchev](https://www.linkedin.com/in/azhyshchev/)
